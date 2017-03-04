@@ -23,6 +23,13 @@ module Blacklight::Eds
       benchmark('EDS fetch', level: :debug) do
         eds = EBSCO::EDS::Session.new
         eds_results = eds.search(bl_params.update({'hl'=>'on'}))
+
+        # the current page disappears in the EDS response in some cases (e.g., apply facets and it resets to page 1)
+        # this is really an issue with searching EDS as stateless
+        if bl_params.has_key?('page')
+          eds_results = eds.get_page(bl_params['page'].to_i)
+        end
+
         eds_response = eds_results.to_solr
         solr_response = blacklight_config.response_model.new(eds_response, bl_params,
                                                              document_model: blacklight_config.document_model,
