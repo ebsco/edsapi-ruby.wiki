@@ -75,7 +75,6 @@ session = EBSCO::EDS::Session.new({
 | `retrieve_url` | Retrieve record endpoint. | /edsapi/rest/Retrieve |
 | `user_agent` | User-Agent HTTP header. | EBSCO EDS GEM v0.0.1 |
 | `interface_id` | Application that you are performing user authentication for. | edsapi_ruby_gem |
-| `user_agent` | User agent sent as http header. | EBSCO EDS GEM v0.0.1 |
 | `max_attempts` | Maximum retries for failed EDS API requests. | 2 |
 | `max_results_per_page` | Maximum number of results to display per result page. | 100 |
 | `ebook_preferred_format` | Preferred ebook format. Either ebook-pdf or ebook-epub. | ebook-pdf |
