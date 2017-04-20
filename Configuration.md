@@ -55,3 +55,55 @@ session = EBSCO::EDS::Session.new({
       :guest => false, 
       :org => 'my organization'})
 ```
+
+### Default configuration options
+
+| Name  | Description | Default Value |
+| ------------- | ------------- | ------------- |
+| `debug` | Produce debug messages & log connection traffic (see `log` below). Either true or false.  | false  |
+| `log` | Log for connection traffic produced by faraday | faraday.log |
+| `guest` | EDS guest mode. Either true or false  | false  |
+| `org` | Your organization, company or institution.  | ''  |
+| `auth` | Authentication method. Either 'user' or 'ip'  | user  |
+| `eds_api_base` | Base URL for EDS API endpoints. | https://eds-api.ebscohost.com  |
+| `uid_auth_url` | User ID authentication endpoint.  | /authservice/rest/uidauth  |
+| `ip_auth_url` | IP authentication endpoint. | /authservice/rest/ipauth  |
+| `create_session_url` | Create session endpoint. | /edsapi/rest/CreateSession |
+| `end_session_url` | End session endpoint. | /edsapi/rest/EndSession |
+| `info_url` | Info endpoint. | /edsapi/rest/Info |
+| `search_url` | Search endpoint. | /edsapi/rest/Search |
+| `retrieve_url` | Retrieve record endpoint. | /edsapi/rest/Retrieve |
+| `user_agent` | User-Agent HTTP header. | EBSCO EDS GEM v0.0.1 |
+| `interface_id` | Interface ID HTTP header. | EBSCO EDS GEM v0.0.1 |
+| `user_agent` | User agent sent as http header. | EBSCO EDS GEM v0.0.1 |
+| `max_attempts` | Maximum retries for failed EDS API requests. | 2 |
+| `max_results_per_page` | Maximum number of results to display per result page | 100 |
+| `ebook_preferred_format` | Preferred ebook format. Either ebook-pdf or ebook-epub | ebook-pdf |
+| `use_cache` | Caches the EDS Auth token (for 30 mins) and the profile's Info (1 day). Either true or false | true |
+| `eds_cache_dir` | Directory to store the cache. | ENV['TMPDIR'] or '/tmp' |
+
+Note: any or all of these default configuration values can be changed:
+
+#### 1. Specify another value using the options hash:
+
+```ruby
+session = EBSCO::EDS::Session.new({
+      :debug => true,
+      :log => 'eds-connection.log',
+      :profile =>'eds-api', :
+      :user =>'your_user_id', 
+      :pass =>'secret', 
+      :guest => false, 
+      :org => 'my organization'})
+```
+#### 2. Specify a configuration yaml file via `:config`:
+
+```ruby
+session = EBSCO::EDS::Session.new({
+      :config => eds-config.yaml,
+      :profile =>'eds-api', :
+      :user =>'your_user_id', 
+      :pass =>'secret', 
+      :guest => false, 
+      :org => 'my organization'})
+```
