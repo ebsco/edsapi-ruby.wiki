@@ -74,12 +74,13 @@ session = EBSCO::EDS::Session.new({
 | `search_url` | Search endpoint. | /edsapi/rest/Search |
 | `retrieve_url` | Retrieve record endpoint. | /edsapi/rest/Retrieve |
 | `user_agent` | User-Agent HTTP header. | EBSCO EDS GEM v0.0.1 |
-| `interface_id` | Interface ID HTTP header. | EBSCO EDS GEM v0.0.1 |
+| `interface_id` | Application that you are
+authenticating for. | edsapi_ruby_gem |
 | `user_agent` | User agent sent as http header. | EBSCO EDS GEM v0.0.1 |
 | `max_attempts` | Maximum retries for failed EDS API requests. | 2 |
-| `max_results_per_page` | Maximum number of results to display per result page | 100 |
-| `ebook_preferred_format` | Preferred ebook format. Either ebook-pdf or ebook-epub | ebook-pdf |
-| `use_cache` | Caches the EDS Auth token (for 30 mins) and the profile's Info (1 day). Either true or false | true |
+| `max_results_per_page` | Maximum number of results to display per result page. | 100 |
+| `ebook_preferred_format` | Preferred ebook format. Either ebook-pdf or ebook-epub. | ebook-pdf |
+| `use_cache` | Caches the EDS Auth token (for 30 mins) and the profile's Info (1 day). Either true or false. | true |
 | `eds_cache_dir` | Directory to store the cache. | ENV['TMPDIR'] or '/tmp' |
 
 Note: any or all of these default configuration values can be changed:
