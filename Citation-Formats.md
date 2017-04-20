@@ -2,7 +2,9 @@ Currently, the EDS API doesn't provide a native way to produce or export citatio
 
 APA, MLA and Chicago styles are currently available. The CSL files for these are bundled with the gem, see: [/lib/ebsco/eds/csl/styles](https://github.com/ebsco/edsapi-ruby/tree/master/lib/ebsco/eds/csl/styles)
 
-These 3 citation formats are included in the solr record response as citation_apa, citation_mla and citation_chicago fields. Note that they are only provided if the BibTex document type is recognized. The currently recognized document types are: 
+These 3 citation formats are included in the solr record response as citation_apa, citation_mla and citation_chicago fields. 
+
+**Note**: citations are only available if the BibTex document type is recognized. The currently recognized document types are: 
 * Academic Journal
 * Reference
 * Conference
