@@ -11,7 +11,6 @@ These fields are always returned in a response and will not be empty or nil.
 | eds_access_level|  |  | 
 | eds_relevancy_score|  |  | 
 | eds_title|  |  | 
-| eds_abstract|  |  | 
 | eds_authors|  |  | 
 | eds_subjects|  |  | 
 | eds_languages|  |  | 
