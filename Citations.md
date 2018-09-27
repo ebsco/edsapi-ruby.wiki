@@ -8,7 +8,7 @@ This page describes:
 * Locate citation metadata within Records
 * Retrieve citation styles and exports directly for one or more Record IDs.
 
-## How do I get a list of available styles and export formats?
+## How do I get a list of all available styles and export formats?
 
 Get the list of the available citation styles and export formats via the **Info** class:
 
@@ -21,7 +21,7 @@ session.info.available_citation_exports
 
 ```
 
-## Can I specify a smaller list of styles to return in a Record's metadata?
+## Can I specify a shorter list of styles to return in a Record's metadata?
 
 Yes, in your configuration you can specify a comma separated list of styles via `citation_styles_formats`. The default value of `all` returns every style currently supported.
 
@@ -35,4 +35,4 @@ citations = record.eds_citation_styles
 
 ```
 
-Note: there is only one export format currently supported (RIS) but in the future there may be more available.
+Note: there is only one export format currently supported (RIS) but in the future there may be more added.
