@@ -73,6 +73,8 @@ citation_exports = session.get_citation_exports_list(id_list: ['asn__108974507',
 
 ```
 
+**Note**: in this method, the Record IDs are specified by concatenating the database ID to the Accession Numbers with a double underscore between them.
+
 ## Is citation metadata available in the Solr translation of Record metadata?
 
 Yes, when you convert a Record via `to_solr` you will find it in the `eds_citation_exports` and `eds_citation_styles` fields:
