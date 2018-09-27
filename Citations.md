@@ -1,6 +1,6 @@
 # Overview
 
-Citation export (RIS) and styles (APA, MLA among others) are included as part of a Record's metadata. 
+Citation export formats (RIS) and styles (APA, MLA among others) are included as part of a Record's metadata. 
 
 This page describes:
 
