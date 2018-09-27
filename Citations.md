@@ -35,7 +35,7 @@ citations = record.eds_citation_styles
 
 ```
 
-Note: there is only one export format currently supported (RIS) but in the future there may be more added.
+**Note**: there is only one export format currently supported (RIS) but in the future there may be more added.
 
 ## Is citation metadata available in the Solr translation of Record metadata?
 
