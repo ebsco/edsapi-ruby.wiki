@@ -23,10 +23,10 @@ session.info.available_citation_exports
 
 ## Can I specify a shorter list of styles to return in a Record's metadata?
 
-Yes, in your configuration you can specify a comma separated list of styles via `citation_styles_formats`. The default value of `all` returns every style currently supported.
+Yes, in your Session configuration you can specify a comma separated list of styles via `citation_styles_formats`. The default value of `all` returns every style currently supported.
 
 ```
-session = EBSCO::EDS::Session.new({:user=>'user', :pass=>'secred=t', :profile=>'eds-api', :guest=>false, :citation_styles_formats=>'mla,apa'})
+session = EBSCO::EDS::Session.new({:user=>'user', :pass=>'secredt', :profile=>'eds-api', :guest=>false, :citation_styles_formats=>'mla,apa'})
 
 record = session.retrieve({dbid:'asn', an:'108974507'})
 
