@@ -68,7 +68,6 @@ session = EBSCO::EDS::Session.new({
 | `auth_token` | Authentication token. | ''  |
 | `session_token` | Session token.  | ''  |
 | `api_hosts_list` | Explicit list of API hosts. Can be used to limit to specific clusters. | '['eds-api.ebscohost.com']'  |
-| `eds_api_base` | Base URL for EDS API endpoints. | https://eds-api.ebscohost.com  |
 | `uid_auth_url` | User ID authentication endpoint.  | /authservice/rest/uidauth  |
 | `ip_auth_url` | IP authentication endpoint. | /authservice/rest/ipauth  |
 | `create_session_url` | Create session endpoint. | /edsapi/rest/CreateSession |
@@ -76,6 +75,10 @@ session = EBSCO::EDS::Session.new({
 | `info_url` | Info endpoint. | /edsapi/rest/Info |
 | `search_url` | Search endpoint. | /edsapi/rest/Search |
 | `retrieve_url` | Retrieve record endpoint. | /edsapi/rest/Retrieve |
+| `citation_exports_url ` | Citation export endpoint. | /edsapi/rest/ExportFormat |
+| `citation_exports_formats ` | List of export formats to offer. | all |
+| `citation_styles_url ` | Citation styles endpoint. | /edsapi/rest/CitationStyles |
+| `citation_styles_formats ` | List of citation style formats to offer. | all |
 | `user_agent` | User-Agent HTTP header. | EBSCO EDS GEM v0.0.1 |
 | `interface_id` | Application that you are performing user authentication for. | edsapi_ruby_gem |
 | `max_attempts` | Maximum retries for failed EDS API requests. | 2 |
