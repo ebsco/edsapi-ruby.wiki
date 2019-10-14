@@ -65,6 +65,9 @@ session = EBSCO::EDS::Session.new({
 | `guest` | EDS guest mode. Either true or false  | false  |
 | `org` | Your organization, company or institution.  | ''  |
 | `auth` | Authentication method. Either 'user' or 'ip'  | user  |
+| `auth_token` | Authentication token. | ''  |
+| `session_token` | Session token.  | ''  |
+| `api_hosts_list` | Explicit list of API hosts. Can be used to limit to specific clusters. | '['eds-api.ebscohost.com']'  |
 | `eds_api_base` | Base URL for EDS API endpoints. | https://eds-api.ebscohost.com  |
 | `uid_auth_url` | User ID authentication endpoint.  | /authservice/rest/uidauth  |
 | `ip_auth_url` | IP authentication endpoint. | /authservice/rest/ipauth  |
