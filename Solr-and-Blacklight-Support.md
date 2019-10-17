@@ -16,6 +16,14 @@ Solr support includes: facets, search fields, sorting, spelling suggestions and 
 
 Solr queries are supported via the [Options](https://github.com/ebsco/edsapi-ruby/blob/master/lib/ebsco/eds/options.rb) class. 
 
+| Gem Query Parameter      | Solr Equivalent | Examples |
+| -------------------- | --------------- | --------------- |
+|  query     | q       | 'climate change' |
+| results_per_page   | per_page, rows        | 10 |
+| sort   | sort        | 'score desc' 'pub_date_sort desc'|
+| highlight   | hl        | 'off' |
+| N/A   | search_field        | 'subject' 'author' |
+
 For example, if the options passed to the Search class include Solr's `per_page` parameter, it is treated just the same as if you had used the gem's equivalent `results_per_page` parameter. 
 
 Examples:
