@@ -14,7 +14,7 @@ Solr support includes: facets, search fields, sorting, spelling suggestions and 
 
 ### Solr Queries
 
-Solr queries are supported via the [Options](https://github.com/ebsco/edsapi-ruby/blob/master/lib/ebsco/eds/options.rb) class. 
+Solr queries are supported via the [Options](https://github.com/ebsco/edsapi-ruby/blob/master/lib/ebsco/eds/options.rb) class. The exception being that facets and limiters are optionally treated in the Session class when using the gem in a non-Solr context (see below).
 
 | Gem Query Parameter   | Gem Example   | Solr Equivalent | Solr Examples |
 | -------------------- | --------------- | --------------- | --------------- |
@@ -22,13 +22,12 @@ Solr queries are supported via the [Options](https://github.com/ebsco/edsapi-rub
 | results_per_page   | `results_per_page: 15` | per_page, rows | `'per_page' => '10'` |
 | sort   | `sort: 'relevance'` | sort        | `'sort'=>'pub_date_sort desc'`|
 | highlight   | `highlight: 'n'` | hl        | `'hl'=>'off'` |
-| N/A   | search_field        | 'subject' 'author' |
-| auto_correct   | auto_correct        | 'auto_correct' => true |
-| auto_suggest   | auto_suggest        | 'subject' 'author' |
+| N/A - part of query   | N/A | search_field        | `'search_field'=>'all_fields'` `'search_field'=>'author'`  |
+| auto_correct   | `auto_correct: true` | auto_correct        | `'auto_correct' => true` |
+| auto_suggest   | `auto_suggest: true` | auto_suggest        | `'auto_suggest' => true` |
+| add_facet   | `session.add_facet('ContentProvider', 'Government Printing Office Catalog')` or `'f' => {'eds_content_provider_facet' => ['Government Printing Office Catalog']}` | f        | `'f' =>{'eds_publication_year_facet'=>['This year']}` |
 
-For example, if the options passed to the Search class include Solr's `per_page` parameter, it is treated just the same as if you had used the gem's equivalent `results_per_page` parameter. 
-
-Examples:
+Full Solr example:
 
 ```ruby
 session = EBSCO::EDS::Session.new({use_cache: false, profile: 'eds-api'})
