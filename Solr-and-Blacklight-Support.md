@@ -26,6 +26,7 @@ Solr queries are supported via the [Options](https://github.com/ebsco/edsapi-rub
 | auto_correct   | `auto_correct: true` | auto_correct        | `'auto_correct' => true` |
 | auto_suggest   | `auto_suggest: true` | auto_suggest        | `'auto_suggest' => true` |
 | add_facet   | `session.add_facet('ContentProvider', 'Government Printing Office Catalog')` or `'f' => {'eds_content_provider_facet' => ['Government Printing Office Catalog']}` | f        | `'f' =>{'eds_publication_year_facet'=>['This year']}` |
+| limiters   | `limiters: ['FT:Y', 'RV:Y']` | f | `'f' => {'eds_search_limiters_facet'=>['Available in Library Collection', 'Full Text', 'Peer Reviewed']}` or `'f' => {'eds_search_limiters_facet'=>['FT1', 'FT', 'RVC']},` |
 
 Full Solr example:
 
