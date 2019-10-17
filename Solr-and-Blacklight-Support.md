@@ -34,14 +34,16 @@ For the detailed record page in Blacklight, it is desirable to only retrieve the
 
 ```ruby
 session = EBSCO::EDS::Session.new({use_cache: false, profile: 'eds-api'})
-opts = {'f' =>
+opts = {
+         'f' =>
             {'eds_language_facet' => ['spanish']},
-        'q' => 'white nose syndrome',
-        'search_field' => 'all_fields',
-        'controller' => 'catalog',
-        'action' => 'index',
-        'hl' => 'on',
-        'previous-next-index' => 1}
+            'q' => 'white nose syndrome',
+            'search_field' => 'all_fields',
+            'controller' => 'catalog',
+            'action' => 'index',
+            'hl' => 'on',
+            'previous-next-index' => 1
+       }
 results = session.solr_retrieve_previous_next(opts)
 ```
 
