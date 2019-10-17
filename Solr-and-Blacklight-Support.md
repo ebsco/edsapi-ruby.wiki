@@ -16,27 +16,27 @@ Solr support includes: facets, search fields, sorting, spelling suggestions and 
 
 Solr queries are supported via the [Options](https://github.com/ebsco/edsapi-ruby/blob/master/lib/ebsco/eds/options.rb) class. 
 
-For example, if the options passed to the Search class include Solr's `per_page` parameter, it is treated just the same as if you had used the gem's `results_per_page` parameter. 
+For example, if the options passed to the Search class include Solr's `per_page` parameter, it is treated just the same as if you had used the gem's equivalent `results_per_page` parameter. 
 
 Examples:
 
 ```ruby
-      session = EBSCO::EDS::Session.new({use_cache: false, profile: 'eds-api'})
-      query = {
-          'f' => {
-              'eds_journal_facet'=>['new york times'],
-              'eds_subjects_geographic_facet'=>['united states'],
-              'eds_content_provider_facet'=>['Academic Search Ultimate'],
-              'eds_publication_year_facet'=>['Last 3 years']
-          },
-          'per_page'=>'10',
-          'sort'=>'pub_date_sort desc',
-          'q'=>'lincoln',
-          'search_field'=>'all_fields',
-          'controller'=>'catalog',
-          'action'=>'index',
-          'hl'=>'off' }
-      results = session.search(query)
+session = EBSCO::EDS::Session.new({use_cache: false, profile: 'eds-api'})
+query = {
+    'f' => {
+        'eds_journal_facet'=>['new york times'],
+        'eds_subjects_geographic_facet'=>['united states'],
+        'eds_content_provider_facet'=>['Academic Search Ultimate'],
+        'eds_publication_year_facet'=>['Last 3 years']
+    },
+    'per_page'=>'10',
+    'sort'=>'pub_date_sort desc',
+    'q'=>'lincoln',
+    'search_field'=>'all_fields',
+    'controller'=>'catalog',
+    'action'=>'index',
+    'hl'=>'off' }
+results = session.search(query)
 ```
 
 
