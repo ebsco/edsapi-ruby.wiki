@@ -28,6 +28,23 @@ Solr queries are supported via the [Options](https://github.com/ebsco/edsapi-rub
 | add_facet   | `session.add_facet('ContentProvider', 'Government Printing Office Catalog')` or `'f' => {'eds_content_provider_facet' => ['Government Printing Office Catalog']}` | f        | `'f' =>{'eds_publication_year_facet'=>['This year']}` |
 | limiters   | `limiters: ['FT:Y', 'RV:Y']` | f | `'f' => {'eds_search_limiters_facet'=>['Available in Library Collection', 'Full Text', 'Peer Reviewed']}` or `'f' => {'eds_search_limiters_facet'=>['FT1', 'FT', 'RVC']},` |
 
+### Solr Next and Previous Results
+
+For the detailed record page in Blacklight, it is desirable to only retrieve the current and next-previous records. In order to do this, add the `previous-next-index` parameter to your search options, specifying the index of the current record:
+
+```ruby
+session = EBSCO::EDS::Session.new({use_cache: false, profile: 'eds-api'})
+opts = {'f' =>
+            {'eds_language_facet' => ['spanish']},
+        'q' => 'white nose syndrome',
+        'search_field' => 'all_fields',
+        'controller' => 'catalog',
+        'action' => 'index',
+        'hl' => 'on',
+        'previous-next-index' => 1}
+results = session.solr_retrieve_previous_next(opts)
+```
+
 Full Solr example:
 
 ```ruby
