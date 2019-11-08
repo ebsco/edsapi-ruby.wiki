@@ -164,7 +164,7 @@ Publication type ID.
 
 Publication year.
 
-**publisher_info()**
+**publisher()**
 
 Publisher information.
 
