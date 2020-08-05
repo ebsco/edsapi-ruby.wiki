@@ -86,6 +86,7 @@ session = EBSCO::EDS::Session.new({
 | `ebook_preferred_format` | Preferred ebook format. Either ebook-pdf or ebook-epub. | ebook-pdf |
 | `use_cache` | Caches the EDS Auth token (for 30 mins) and the profile's Info (1 day). Either true or false. | true |
 | `eds_cache_dir` | Directory to store the cache. | ENV['TMPDIR'] or '/tmp' |
+| `smarttext_failover` | Will rerun a search using SmartText search mode if no results were found  | false |
 
 Note: any or all of these default configuration values can be changed:
 
